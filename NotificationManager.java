@@ -1,13 +1,23 @@
+import java.util.Map;
+
 public class NotificationManager {
     // final = This dependency is fixed for the lifetime of this object.
-    private final NotificationService notificationStrategy; // selected notification strategy
+    private final Map<String, NotificationService> notificationStrategies; // selected notification strategy
 
-    public NotificationManager(NotificationService notificationService){
-        this.notificationStrategy = notificationService;
+    public NotificationManager(Map<String, NotificationService> notificationServices){
+        this.notificationStrategies = notificationServices;
     }
 
-    public void notifyUser(String recipient, String message){
-        notificationStrategy.send(recipient, message);
+    public void notifyUser(String notificationType, String recipient, String message){
+        NotificationService selectedStrategy = notificationStrategies.get(notificationType.toLowerCase()); // get the type of notifcation
+        
+        // guard
+        if(selectedStrategy == null) {
+            throw new IllegalArgumentException(
+                "Unsupported notification type: " + notificationType
+            );
+        }
+        selectedStrategy.send(recipient, message);
     }
 
 }

@@ -1,7 +1,11 @@
+package manager;
+
 import java.util.Map;
 
+import service.NotificationService;
+
 public class NotificationManager {
-    // final = This dependency is fixed for the lifetime of this object.
+    // final = This dependency(class chosen) is fixed for the lifetime of this object.
     private final Map<String, NotificationService> notificationStrategies; // selected notification strategy
 
     public NotificationManager(Map<String, NotificationService> notificationServices){

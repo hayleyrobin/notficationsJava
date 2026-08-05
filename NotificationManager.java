@@ -1,12 +1,13 @@
 public class NotificationManager {
-    private final NotificationService notificationService;
+    // final = This dependency is fixed for the lifetime of this object.
+    private final NotificationService notificationStrategy; // selected notification strategy
 
     public NotificationManager(NotificationService notificationService){
-        this.notificationService = notificationService;
+        this.notificationStrategy = notificationService;
     }
 
-    public void notifyUser(){
-        notificationService.send();
+    public void notifyUser(String recipient, String message){
+        notificationStrategy.send(recipient, message);
     }
 
 }

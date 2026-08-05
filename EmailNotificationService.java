@@ -1,8 +1,8 @@
 public class EmailNotificationService implements NotificationService {
 
     @Override
-    public void send() {
-       System.out.println("Email notifcation sent!");
+    public void send(String recipient, String message) {
+       System.out.println("Emailing " + recipient + ": " + message);
     }
     
 }

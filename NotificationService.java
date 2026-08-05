@@ -1,3 +1,3 @@
 interface  NotificationService {
-    void send(); // // abstract & public by default
+    void send(String recipient, String message); // // abstract & public by default
 }
